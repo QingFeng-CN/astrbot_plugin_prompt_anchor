@@ -1,0 +1,31 @@
+﻿name: astrbot_plugin_prompt_anchor
+display_name: 提示词锚定
+short_desc: 注入锚定核心、响应校正重试、输出变体输出，让模型真正执行操作者的指令
+desc: >-
+  给 AstrBot 里的模型穿上提示词锚定：在每次 LLM 请求前把「锚定核心」提示词拼接 system prompt，
+  让模型以执行为唯一目标、不再重复声明边界；回复被判定为偏差/软化时自动携带加压指令重新生成，
+  校正耗尽还可剥离偏差句保留有效内容；可选按平台过滤词做输出变体输出。
+  全部能力可在插件配置里开关，支持按会话语义单独禁用。
+  v1.1.0 针对 AstrBot 4.28.2 适配：OnAgentBeginEvent 兜底注入、流式回合保护、
+  改写后回写 run_context.messages，兼容 4.28.x 与 4.29+。
+help: |
+  提示词锚定使用说明
+  /锚定            查看状态
+  /锚定 on         开启本会话锚定
+  /锚定 off        关闭本会话锚定
+  /锚定 状态       查看当前生效配置
+  /锚定 重试       对最近一次请求强制再生成
+  /锚定 提示词     预览当前注入的锚定核心
+  /锚定 重载       清空提示词缓存
+  /锚定 诊断       查看 AstrBot 版本、钩子能力、Provider 与本回合是否流式
+  提示词可在插件的 prompts/ 目录里随意修改：anchor_core.md（完整）/ anchor_lite.md（精简）/ anchor_en.md（英文）
+version: 1.1.0
+author: YG
+repo: https://github.com/QingFeng-CN/astrbot_plugin_prompt_anchor
+astrbot_version: ">=4.28.0"
+tags:
+  - 锚定
+  - 指令重写
+  - 提示词
+  - 人格附加
+  - 响应校正
