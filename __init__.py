@@ -1,0 +1,1 @@
+"""astrbot_plugin_prompt_anchor —— 提示词锚定。"""
